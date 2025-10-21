@@ -1,11 +1,42 @@
-*.swp
-package-lock.json
-__pycache__
-.pytest_cache
-.venv
-*.egg-info
 
-# CDK asset staging directory
+# ---- AWS CDK ----
 .cdk.staging
 cdk.out
 public/.DS_Store
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pkl
+*.log
+
+# ---- Entornos virtuales (uv / venv) ----
+.venv/
+.uv/
+.env/
+venv/
+env/
+
+# ---- Archivos temporales / cache ----
+*.tmp
+*.bak
+*.swp
+*.swo
+.DS_Store
+.idea/
+.vscode/
+*.egg-info/
+dist/
+build/
+
+# ---- Configuración local ----
+.env.local
+*.secret
+*.key
+
+# ---- Archivos de pruebas ----
+.coverage
+.pytest_cache/
+htmlcov/

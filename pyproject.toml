@@ -1,0 +1,15 @@
+[project]
+name = "aws-cdk-bedrock-claude"
+version = "0.1.0"
+description = "Bedrock Claude Demo (AWS CDK / Python)"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "aws-cdk-lib>=2.130.0",
+    "boto3>=1.34.0",
+    "constructs>=10.0.0,<11.0.0",
+]
+[dependency-groups]
+dev = [
+    "diagrams>=0.24.4",
+]

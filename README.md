@@ -17,6 +17,7 @@ Componentes clave del repo:
 - AWS CLI configurada (`aws configure`) con credenciales que puedan desplegar CDK.
 - Acceso habilitado en la cuenta/región al modelo Claude que quieres usar.
 - Python 3.10+ y Node.js.
+- [UV](https://github.com/astral-sh/uv) instalado (`curl -LsSf https://astral.sh/uv/install.sh | sh`).
 - AWS CDK v2 (`npm install -g aws-cdk` o usar `npx aws-cdk`).
 
 > Región recomendada: `us-east-1`, donde Claude 3.5 Sonnet suele estar disponible.
@@ -24,15 +25,17 @@ Componentes clave del repo:
 ## Configuración local
 
 ```bash
-# Crear y activar un entorno virtual
-python3 -m venv .venv
+# Crear entorno virtual con uv
+uv venv
+
+# Activar un entorno virtual
 source .venv/bin/activate
 
-# Instalar dependencias del proyecto
-pip install -r requirements.txt
+# Instalar dependencias del proyecto con uv
+uv sync
 
-# (Opcional) Instalar CDK localmente
-pip install aws-cdk-lib constructs
+# Desactivar un entorno virtual
+deactivate
 ```
 
 ## Despliegue con CDK
@@ -85,9 +88,14 @@ Tras modificarlos, vuelve a ejecutar `cdk deploy`.
 
 ## Pruebas rápidas
 
+Las pruebas unitarias del handler se encuentran en `tests/test_handler.py`.
+
 ```bash
 # Verificar que el código Python compila
-python3 -m compileall app.py stacks lambda
+uv run python -m compileall app.py stacks lambda
+
+# Ejecutar pruebas unitarias del handler Lambda
+uv run python -m unittest discover -s tests
 
 # Probar el endpoint directamente
 curl -X POST "$API_URL" \
@@ -123,4 +131,3 @@ El bucket S3 se elimina automáticamente gracias a `auto_delete_objects=True` y 
 - Proteger el API con IAM, API Keys o Amazon Cognito.
 - Agregar soporte de streaming (la política ya lo permite).
 - Publicar el frontend detrás de CloudFront y TLS propio.
-- Añadir pruebas unitarias para el handler de Lambda.
