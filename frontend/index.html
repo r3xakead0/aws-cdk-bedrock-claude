@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Claude Demo – Bedrock</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 16px; }
+header { display:flex; gap:12px; align-items:center; }
+input, textarea, button { font: inherit; }
+textarea { width:100%; min-height: 140px; }
+.row { display:flex; gap:8px; align-items:center; }
+.row input { flex:1; }
+.card { border:1px solid #e5e7eb; border-radius:12px; padding:16px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.out { white-space: pre-wrap; background:#0b1021; color:#e6edf3; padding:12px; border-radius:8px; }
+</style>
+</head>
+<body>
+<header>
+<h1>Claude Demo (AWS Bedrock)</h1>
+</header>
+
+
+<div class="card" style="margin:16px 0;">
+<div class="row">
+<label for="api">API URL:</label>
+<input id="api" placeholder="https://xxxx.execute-api.REGION.amazonaws.com/prod/chat" />
+<button id="save">Guardar</button>
+</div>
+<small>Consejo: pega aquí la salida <b>ApiUrl</b> después del deploy.</small>
+</div>
+
+
+<div class="card">
+<label for="system">System prompt (opcional)</label>
+<input id="system" placeholder="You are a helpful assistant." />
+<label for="prompt">Mensaje</label>
+<textarea id="prompt" placeholder="Escribe tu pregunta para Claude..."></textarea>
+<div class="row">
+<button id="send">Enviar</button>
+<span id="status"></span>
+</div>
+</div>
+
+
+<h3>Respuesta</h3>
+<div id="out" class="out"></div>
+
+
+<script src="app.js"></script>
+</body>
+</html>
