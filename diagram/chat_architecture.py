@@ -5,7 +5,7 @@ from diagrams.aws.network import APIGateway
 from diagrams.aws.storage import S3
 from diagrams.onprem.client import Users, Client
 
-with Diagram("Arquitectura Chat con Amazon Bedrock", show=False, direction="LR"):
+with Diagram("Arquitectura Chat con Amazon Bedrock", show=False, direction="LR", graph_attr={"fontsize": "20", "fontname": "Times-Roman", "pad": "0.2"}, filename="chat_architecture", outformat="png",):
     usuario = Users("Usuario")
 
     # 🎨 Colores personalizados por grupo

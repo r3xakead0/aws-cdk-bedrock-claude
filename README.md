@@ -4,13 +4,7 @@ Proyecto de referencia que expone un chat con Amazon Bedrock (Claude) mediante A
 
 ## Arquitectura
 
-```
-Usuario ──┐
-          │  (POST /chat)
-Frontend ─┼──────────────► Amazon API Gateway ─► AWS Lambda ─► Amazon Bedrock (Claude)
-          │
-          └── contenido estático servido desde Amazon S3 (website hosting)
-```
+![chat diagram architecture](chat_architecture.png)
 
 Componentes clave del repo:
 - `app.py`: inicializa la aplicación CDK y crea la `BedrockClaudeStack`.
