@@ -15,6 +15,12 @@ class BedrockClaudeStack(Stack):
     def __init__(self, scope: Construct, construct_id: str, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
+        model_id = (
+            self.node.try_get_context("modelId")
+            or "anthropic.claude-3-5-sonnet-20240620-v1:0"
+        )
+        model_arn = f"arn:aws:bedrock:{self.region}::foundation-model/{model_id}"
+
         # === Lambda que invoca Bedrock (Claude) ===
         fn = _lambda.Function(
             self,
@@ -24,7 +30,7 @@ class BedrockClaudeStack(Stack):
             code=_lambda.Code.from_asset("lambda/chat"),
             timeout=Duration.seconds(30),
             environment={
-                "MODEL_ID": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+                "MODEL_ID": model_id,
                 "MAX_TOKENS": "512",
                 "TEMPERATURE": "0.2",
             },
@@ -39,7 +45,7 @@ class BedrockClaudeStack(Stack):
                 ],
                 resources=[
                     # Limitar al modelo específico
-                    f"arn:aws:bedrock:{self.region}::foundation-model/anthropic.claude-3-5-sonnet-20240620",
+                    model_arn,
                 ],
             )
         )

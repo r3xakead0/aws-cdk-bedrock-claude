@@ -5,7 +5,10 @@ from typing import Any, Dict
 import boto3
 
 bedrock_rt = boto3.client("bedrock-runtime")
-MODEL_ID = os.environ.get("MODEL_ID", "anthropic.claude-3-5-sonnet-20240620")
+MODEL_ID = os.environ.get(
+    "MODEL_ID",
+    "anthropic.claude-3-5-sonnet-20240620-v1:0",
+)
 MAX_TOKENS = int(os.environ.get("MAX_TOKENS", "512"))
 TEMPERATURE = float(os.environ.get("TEMPERATURE", "0.2"))
 
