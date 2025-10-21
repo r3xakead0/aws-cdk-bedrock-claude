@@ -1,6 +1,6 @@
 # Bedrock Claude Demo (AWS CDK / Python)
 
-Proyecto de referencia que expone un chat con Amazon Bedrock (Claude) mediante AWS Lambda, Amazon API Gateway y un sitio estático en Amazon S3. Incluye una pequeña SPA para interactuar con el modelo desde el navegador.
+Proyecto de referencia que expone un chat con Amazon Bedrock (Claude 3.5 sonnet) mediante AWS Lambda, Amazon API Gateway y un sitio estático en Amazon S3. Incluye una pequeña SPA para interactuar con el modelo desde el navegador.
 
 ## Arquitectura
 
@@ -64,7 +64,30 @@ Al finalizar obtendrás dos salidas:
 
 1. Abre `WebsiteUrl` en el navegador (o `frontend/index.html` en local para pruebas).
 2. Pega la URL de `ApiUrl` en el campo “API URL” y pulsa “Guardar”.
-3. Escribe tu mensaje y pulsa “Enviar”. La respuesta se mostrará en el panel inferior.
+3. Agrega un "System prompt" (Opcional). 
+4. Escribe tu mensaje y pulsa “Enviar”.
+
+    ![chat demo](chat_web.png)
+
+5. La respuesta se mostrará en el panel inferior.
+
+    ```bash
+    Yes, I'm familiar with buckets in various contexts. The term "bucket" can have different meanings depending on the context:
+
+    1. In everyday usage, a bucket is a container used for carrying or storing liquids or other materials.
+
+    2. In computer science and cloud computing:
+      - A bucket is a fundamental container for storing data in object storage services like Amazon S3 (Simple Storage Service).
+      - It's used to organize and control access to data objects.
+
+    3. In data structures, a bucket is a container that can hold multiple items, often used in hash tables or for sorting algorithms (e.g., bucket sort).
+
+    4. In statistics and data analysis, data can be grouped into "buckets" or ranges for easier analysis or visualization.
+
+    5. In project management, "bucket" might refer to a category or group of related tasks or resources.
+
+    Given that you're asking about buckets in the context of an AWS expert, I assume you're most likely referring to S3 buckets or similar cloud storage concepts. If you have a more specific question about buckets in a particular context, please feel free to ask.
+        ```
 
 > La URL se guarda en `localStorage` bajo la clave `claude_api`.
 
