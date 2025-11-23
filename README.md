@@ -1,156 +1,164 @@
 # Bedrock Claude Demo (AWS CDK / Python)
 
-Proyecto de referencia que expone un chat con Amazon Bedrock (Claude 3.5 sonnet) mediante AWS Lambda, Amazon API Gateway y un sitio estático en Amazon S3. Incluye una pequeña SPA para interactuar con el modelo desde el navegador.
+Reference project exposing a chat interface with Amazon Bedrock (Claude 3.5 Sonnet) using AWS Lambda, Amazon API Gateway, and a static website hosted in Amazon S3. It includes a small SPA to interact with the model directly from the browser.
 
-## Arquitectura
+## Architecture
 
 ![chat diagram architecture](chat_architecture.png)
 
-Componentes clave del repo:
-- `app.py`: inicializa la aplicación CDK y crea la `BedrockClaudeStack`.
-- `stacks/bedrock_claude_stack.py`: define Lambda, API Gateway y el bucket S3.
-- `lambda/chat/index.py`: handler que invoca el modelo de Bedrock.
-- `frontend/`: contiene `index.html` y `app.js` para la interfaz.
+Key components of the repository:
 
-## Requisitos previos
+- `app.py`: Initializes the CDK application and creates the `BedrockClaudeStack`.
+- `stacks/bedrock_claude_stack.py`: Defines the Lambda function, API Gateway, and S3 bucket.
+- `lambda/chat/index.py`: Handler that invokes the Bedrock model.
+- `frontend/`: Contains `index.html` and `app.js` for the UI.
 
-- AWS CLI configurada (`aws configure`) con credenciales que puedan desplegar CDK.
-- Acceso habilitado en la cuenta/región al modelo Claude que quieres usar.
-- Python 3.10+ y Node.js.
-- [UV](https://github.com/astral-sh/uv) instalado (`curl -LsSf https://astral.sh/uv/install.sh | sh`).
-- AWS CDK v2 (`npm install -g aws-cdk` o usar `npx aws-cdk`).
+## Prerequisites
 
-> Región recomendada: `us-east-1`, donde Claude 3.5 Sonnet suele estar disponible.
+- AWS CLI configured (`aws configure`) with credentials capable of deploying CDK.
+- Bedrock model access enabled in your AWS account and region.
+- Python 3.10+ and Node.js.
+- [UV](https://github.com/astral-sh/uv) installed (`curl -LsSf https://astral.sh/uv/install.sh | sh`).
+- AWS CDK v2 (`npm install -g aws-cdk` or use `npx aws-cdk`).
 
-## Configuración local
+> **Recommended region:** `us-east-1`, where Claude 3.5 Sonnet is usually available.
+
+## Local Setup
 
 ```bash
-# Crear entorno virtual con uv
+# Create virtual environment with uv
 uv venv
 
-# Activar un entorno virtual
+# Activate virtual environment
 source .venv/bin/activate
 
-# Instalar dependencias del proyecto con uv
+# Install project dependencies using uv
 uv sync
 
-# Desactivar un entorno virtual
+# Deactivate virtual environment
 deactivate
 ```
 
-## Despliegue con CDK
+## Deploying with CDK
 
-1. **Bootstrap** (una sola vez por cuenta y región):
+1. **Bootstrap** (only once per account and region):
    ```bash
    cdk bootstrap aws://$CDK_DEFAULT_ACCOUNT/$CDK_DEFAULT_REGION
    ```
 
-2. **Sintetizar** para validar la plantilla:
+2. **Synthesize** to validate the template:
    ```bash
    cdk synth
    ```
 
-3. **Desplegar**:
+3. **Deploy**:
    ```bash
    cdk deploy \
-     -c modelId=anthropic.claude-3-5-sonnet-20240620-v1:0  # opcional, ver Configuración
+     -c modelId=anthropic.claude-3-5-sonnet-20240620-v1:0  # optional, see Configuration
    ```
 
-Al finalizar obtendrás dos salidas:
-- `ApiUrl`: endpoint HTTPS (incluye `/chat`).
-- `WebsiteUrl`: dirección pública del sitio estático en S3.
+After deployment you will get two outputs:
+- `ApiUrl`: HTTPS endpoint (includes `/chat`).
+- `WebsiteUrl`: Public URL of the static site in S3.
 
-## Uso del frontend
+## Using the Frontend
 
-1. Abre `WebsiteUrl` en el navegador (o `frontend/index.html` en local para pruebas).
-2. Pega la URL de `ApiUrl` en el campo “API URL” y pulsa “Guardar”.
-3. Agrega un "System prompt" (Opcional). 
-4. Escribe tu mensaje y pulsa “Enviar”.
+1. Open `WebsiteUrl` in your browser (or `frontend/index.html` locally for testing).
+2. Paste the `ApiUrl` into the “API URL” field and click **Save**.
+3. Optionally, add a “System prompt”.
+4. Type your message and click **Send**.
 
-    ![chat demo](chat_web.png)
+   ![chat demo](chat_web.png)
 
-5. La respuesta se mostrará en el panel inferior.
+5. The response will appear in the lower panel.
+
+    Example:
 
     ```bash
     Yes, I'm familiar with buckets in various contexts. The term "bucket" can have different meanings depending on the context:
-
+    
     1. In everyday usage, a bucket is a container used for carrying or storing liquids or other materials.
-
+    
     2. In computer science and cloud computing:
       - A bucket is a fundamental container for storing data in object storage services like Amazon S3 (Simple Storage Service).
       - It's used to organize and control access to data objects.
-
+    
     3. In data structures, a bucket is a container that can hold multiple items, often used in hash tables or for sorting algorithms (e.g., bucket sort).
-
+    
     4. In statistics and data analysis, data can be grouped into "buckets" or ranges for easier analysis or visualization.
-
+    
     5. In project management, "bucket" might refer to a category or group of related tasks or resources.
-
+    
     Given that you're asking about buckets in the context of an AWS expert, I assume you're most likely referring to S3 buckets or similar cloud storage concepts. If you have a more specific question about buckets in a particular context, please feel free to ask.
-        ```
+    ```
 
-> La URL se guarda en `localStorage` bajo la clave `claude_api`.
+> The API URL is stored in `localStorage` under the key `claude_api`.
 
-## Configuración del modelo
+## Model Configuration
 
-- Valor por defecto: `anthropic.claude-3-5-sonnet-20240620-v1:0`.
-- Puedes cambiarlo durante el deploy: `cdk deploy -c modelId=<model-id-con-sufijo-v1:0>`.
-- El valor se utiliza para:
-  - La variable de entorno `MODEL_ID` en la Lambda (`lambda/chat/index.py`).
-  - La política IAM que permite `bedrock:InvokeModel`.
+- Default value: `anthropic.claude-3-5-sonnet-20240620-v1:0`.
+- You can override it at deploy time:
 
-Si el modelo no coincide o no tienes acceso aprobado, verás errores `AccessDeniedException` o `ValidationException`.
+  ```bash
+  cdk deploy -c modelId=<model-id-with-v1:0-suffix:0>
+  ```
 
-## Variables de la Lambda
+The value is used for:
+- Environment variable `MODEL_ID` in the Lambda function (`lambda/chat/index.py`).
+- The IAM policy that allows `bedrock:InvokeModel`.
 
-En `stacks/bedrock_claude_stack.py` puedes ajustar:
-- `MAX_TOKENS` (por defecto `512`).
-- `TEMPERATURE` (por defecto `0.2`).
+If the model does not match or you do not have approved access, you will see `AccessDeniedException` or `ValidationException` errors.
 
-Tras modificarlos, vuelve a ejecutar `cdk deploy`.
+## Lambda Configuration
 
-## Pruebas rápidas
+In `stacks/bedrock_claude_stack.py` you can adjust:
+- `MAX_TOKENS` (default `512`).
+- `TEMPERATURE` (default `0.2`).
 
-Las pruebas unitarias del handler se encuentran en `tests/test_handler.py`.
+After modifying them, run `cdk deploy` again.
+
+## Quick Tests
+
+Unit tests for the handler are located in `tests/test_handler.py`.
 
 ```bash
-# Verificar que el código Python compila
+# Verify that the Python code compiles
 uv run python -m compileall app.py stacks lambda
 
-# Ejecutar pruebas unitarias del handler Lambda
+# Run unit tests for the Lambda handler
 uv run python -m unittest discover -s tests
 
-# Probar el endpoint directamente
-curl -X POST "$API_URL" \
-  -H "Content-Type: application/json" \
-  -d '{"prompt": "Hola Claude, ¿puedes resumir AWS CDK?"}'
+# Test the endpoint directly
+curl -X POST "$API_URL"\
+  -H "Content-Type: application/json"\
+  -d '{"prompt": "Hi Claude, can you summarize AWS CDK?"}'
 ```
 
-## Solución de problemas
+## Troubleshooting
 
-- **AccessDeniedException al invocar el modelo**
-  - Verifica que desplegaste con `-c modelId` correcto.
-  - Asegúrate de que el modelo está habilitado en la región elegida.
+- **AccessDeniedException when invoking the model**
+  - Check that you deployed with the correct `-c modelId`.
+  - Ensure the model is enabled in the selected region.
 
 - **ValidationException: model identifier invalid**
-  - Incluye el sufijo `-v1:0` en el identificador.
-  - Confirma que el modelo existe en la región de despliegue.
+  - Include the `-v1:0` suffix in the identifier.
+  - Confirm that the model exists in the deployment region.
 
-- **CORS al llamar desde el navegador**
-  - El API permite `POST` y `OPTIONS` desde cualquier origen. Si cambias el método, ajusta `allow_methods`.
+- **CORS issues when calling from the browser**
+  - The API allows `POST` and `OPTIONS` from any origin. If you change the method, update `allow_methods` accordingly.
 
-## Limpieza
+## Cleanup
 
-Para evitar cargos, destruye los recursos cuando termines:
+To avoid charges, destroy the resources when you are done:
 
 ```bash
 cdk destroy
 ```
 
-El bucket S3 se elimina automáticamente gracias a `auto_delete_objects=True` y `RemovalPolicy.DESTROY`.
+The S3 bucket is automatically deleted thanks to `auto_delete_objects=True` and `RemovalPolicy.DESTROY`.
 
-## Roadmap sugerido
+## Suggested Roadmap
 
-- Proteger el API con IAM, API Keys o Amazon Cognito.
-- Agregar soporte de streaming (la política ya lo permite).
-- Publicar el frontend detrás de CloudFront y TLS propio.
+- Protect the API with IAM, API Keys, or Amazon Cognito.
+- Add streaming support (the IAM policy already allows it).
+- Publish the frontend behind CloudFront with a custom TLS certificate.
